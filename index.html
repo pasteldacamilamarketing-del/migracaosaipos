@@ -1,0 +1,2304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Imigração e Implantação Saipos — Pastel da Camila</title>
+  <style>
+    /* =========================================
+       VARIÁVEIS E RESET
+    ========================================= */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+    :root {
+      --red-main: #EA1D2C;
+      --red-dark: #C8181E;
+      --red-light: #fdecea;
+      --black: #1F1F1F;
+      --gray-dark: #444444;
+      --gray-mid: #777777;
+      --gray-light: #F5F5F5;
+      --gray-border: #E8E8E8;
+      --white: #FFFFFF;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+      --shadow-md: 0 4px 20px rgba(0,0,0,0.10);
+      --shadow-lg: 0 8px 40px rgba(0,0,0,0.13);
+      --radius: 10px;
+      --radius-lg: 16px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 14px;
+    }
+
+    body {
+      font-family: 'DM Sans', 'Poppins', system-ui, sans-serif;
+      background: #EBEBEB;
+      color: var(--black);
+      line-height: 1.7;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* =========================================
+       TIPOGRAFIA
+    ========================================= */
+    h1, h2, h3, h4, h5 {
+      font-family: 'Poppins', system-ui, sans-serif;
+      line-height: 1.25;
+    }
+
+    p {
+      color: var(--gray-dark);
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    strong {
+      color: var(--black);
+      font-weight: 600;
+    }
+
+    /* =========================================
+       ESTRUTURA DE PÁGINA (A4)
+    ========================================= */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 24px auto;
+      background: var(--white);
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* =========================================
+       CAPA
+    ========================================= */
+    .cover {
+      background: var(--black);
+      min-height: 297mm;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover__noise {
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 200px;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .cover__stripe {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 6px;
+      height: 100%;
+      background: var(--red-main);
+    }
+
+    .cover__accent-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--red-main) 0%, var(--red-dark) 100%);
+    }
+
+    .cover__geo {
+      position: absolute;
+      bottom: -60px;
+      left: -60px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      border: 60px solid rgba(234, 29, 44, 0.07);
+    }
+
+    .cover__geo2 {
+      position: absolute;
+      top: 60px;
+      right: 40px;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 30px solid rgba(234, 29, 44, 0.06);
+    }
+
+    .cover__inner {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 52px 52px 44px 52px;
+    }
+
+    .cover__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: auto;
+    }
+
+    .cover__brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cover__brand-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--red-main);
+      border-radius: 50%;
+    }
+
+    .cover__brand-name {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .cover__date-badge {
+      background: rgba(234,29,44,0.15);
+      border: 1px solid rgba(234,29,44,0.3);
+      color: var(--red-main);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+
+    .cover__main {
+      padding-top: 80px;
+    }
+
+    .cover__tag {
+      display: inline-block;
+      background: var(--red-main);
+      color: var(--white);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 4px;
+      margin-bottom: 24px;
+    }
+
+    .cover__title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 3.4rem;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .cover__title span {
+      color: var(--red-main);
+    }
+
+    .cover__subtitle {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.55);
+      max-width: 400px;
+      line-height: 1.65;
+      margin-bottom: 52px;
+    }
+
+    .cover__divider {
+      width: 48px;
+      height: 3px;
+      background: var(--red-main);
+      border-radius: 2px;
+      margin-bottom: 40px;
+    }
+
+    .cover__info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 52px;
+    }
+
+    .cover__info-item {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+
+    .cover__info-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 6px;
+    }
+
+    .cover__info-value {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .cover__footer {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cover__footer-text {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 0.05em;
+    }
+
+    .cover__footer-dot {
+      width: 6px;
+      height: 6px;
+      background: rgba(234,29,44,0.4);
+      border-radius: 50%;
+    }
+
+    /* =========================================
+       CONTEÚDO GERAL — INNER PAGES
+    ========================================= */
+    .inner-page {
+      padding: 0;
+    }
+
+    .page-header {
+      background: var(--black);
+      padding: 28px 48px 22px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--red-main), var(--red-dark));
+    }
+
+    .page-header__section {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .page-header__dot {
+      width: 8px;
+      height: 8px;
+      background: var(--red-main);
+      border-radius: 50%;
+    }
+
+    .page-header__label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+    }
+
+    .page-header__page-num {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--red-main);
+      letter-spacing: 0.1em;
+    }
+
+    .page-content {
+      padding: 40px 48px;
+    }
+
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--black);
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-title span {
+      color: var(--red-main);
+    }
+
+    .section-eyebrow {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red-main);
+      margin-bottom: 8px;
+    }
+
+    .section-intro {
+      font-size: 0.93rem;
+      color: var(--gray-mid);
+      margin-bottom: 28px;
+      line-height: 1.75;
+      border-left: 3px solid var(--gray-border);
+      padding-left: 16px;
+    }
+
+    /* =========================================
+       SUMÁRIO
+    ========================================= */
+    .toc-list {
+      list-style: none;
+      margin-top: 16px;
+    }
+
+    .toc-list li {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      padding: 11px 0;
+      border-bottom: 1px dashed var(--gray-border);
+    }
+
+    .toc-list li:last-child {
+      border-bottom: none;
+    }
+
+    .toc-num {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--red-main);
+      width: 28px;
+      flex-shrink: 0;
+    }
+
+    .toc-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--gray-dark);
+      flex: 1;
+    }
+
+    .toc-dots {
+      flex: 1;
+      border-bottom: 2px dotted var(--gray-border);
+      margin: 0 12px;
+      margin-bottom: 2px;
+    }
+
+    .toc-page {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--gray-mid);
+    }
+
+    /* =========================================
+       CARDS
+    ========================================= */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--gray-border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card--red {
+      background: var(--red-light);
+      border-color: rgba(234,29,44,0.15);
+    }
+
+    .card--dark {
+      background: var(--black);
+      border-color: var(--black);
+    }
+
+    .card--gray {
+      background: var(--gray-light);
+      border-color: var(--gray-border);
+    }
+
+    .cards-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .cards-grid--2 {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .cards-grid--3 {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    /* =========================================
+       FLOW CARDS — CONTEXTO OPERACIONAL
+    ========================================= */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .flow-card {
+      border: 1px solid var(--gray-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .flow-card__head {
+      background: var(--black);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .flow-card__head-icon {
+      width: 22px;
+      height: 22px;
+      background: var(--red-main);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .flow-card__head-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.03em;
+    }
+
+    .flow-card__body {
+      padding: 14px 16px;
+      background: var(--white);
+    }
+
+    .flow-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .flow-step:last-child {
+      margin-bottom: 0;
+    }
+
+    .flow-step__arrow {
+      color: var(--red-main);
+      font-size: 0.7rem;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .flow-step__text {
+      font-size: 0.8rem;
+      color: var(--gray-dark);
+      line-height: 1.5;
+    }
+
+    /* =========================================
+       PROBLEMS LIST
+    ========================================= */
+    .problems-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .problems-list li {
+      background: var(--white);
+      border: 1px solid var(--gray-border);
+      border-left: 3px solid var(--red-main);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 12px 16px;
+      font-size: 0.85rem;
+      color: var(--gray-dark);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .problems-list li::before {
+      content: '●';
+      color: var(--red-main);
+      font-size: 0.45rem;
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    /* =========================================
+       OBJETIVOS LIST
+    ========================================= */
+    .objectives-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .objectives-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--gray-light);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      color: var(--gray-dark);
+    }
+
+    .objectives-list li .obj-num {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: var(--white);
+      background: var(--red-main);
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* =========================================
+       TIMELINE — METODOLOGIA
+    ========================================= */
+    .timeline {
+      position: relative;
+      padding-left: 0;
+      margin-top: 8px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 0;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-item:not(:last-child) .timeline-left::after {
+      content: '';
+      position: absolute;
+      top: 48px;
+      left: 23px;
+      width: 2px;
+      height: calc(100% + 12px);
+      background: var(--gray-border);
+    }
+
+    .timeline-left {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 14px;
+    }
+
+    .timeline-badge {
+      width: 36px;
+      height: 36px;
+      background: var(--red-main);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: var(--white);
+      position: relative;
+      z-index: 2;
+      flex-shrink: 0;
+    }
+
+    .timeline-right {
+      padding: 10px 0 10px 16px;
+    }
+
+    .timeline-phase {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--red-main);
+      margin-bottom: 3px;
+    }
+
+    .timeline-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 6px;
+    }
+
+    .timeline-steps {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .timeline-steps li {
+      background: var(--gray-light);
+      border: 1px solid var(--gray-border);
+      border-radius: 20px;
+      padding: 3px 12px;
+      font-size: 0.75rem;
+      color: var(--gray-dark);
+    }
+
+    /* =========================================
+       RESPONSÁVEIS
+    ========================================= */
+    .team-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .team-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .team-card__head {
+      padding: 20px 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .team-card--milena .team-card__head {
+      background: linear-gradient(135deg, var(--black) 0%, #2a2a2a 100%);
+    }
+
+    .team-card--bruna .team-card__head {
+      background: linear-gradient(135deg, #2d2d2d 0%, var(--black) 100%);
+    }
+
+    .team-card--camila .team-card__head {
+      background: linear-gradient(135deg, var(--red-dark) 0%, var(--red-main) 100%);
+    }
+
+    .team-card__avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .team-card--milena .team-card__avatar {
+      background: rgba(234,29,44,0.2);
+      border: 2px solid rgba(234,29,44,0.4);
+    }
+
+    .team-card--bruna .team-card__avatar {
+      background: rgba(255,255,255,0.1);
+      border: 2px solid rgba(255,255,255,0.2);
+    }
+
+    .team-card--camila .team-card__avatar {
+      background: rgba(255,255,255,0.2);
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+
+    .team-card__name {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .team-card__role-badge {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: rgba(255,255,255,0.8);
+      font-size: 0.65rem;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .team-card__body {
+      background: var(--white);
+      border: 1px solid var(--gray-border);
+      border-top: none;
+      padding: 16px 18px;
+    }
+
+    .team-card__desc {
+      font-size: 0.8rem;
+      color: var(--gray-dark);
+      line-height: 1.65;
+    }
+
+    /* =========================================
+       ATTENTION BOX — DEPENDÊNCIAS
+    ========================================= */
+    .attention-box {
+      background: #fffbf0;
+      border: 1px solid #f0d060;
+      border-left: 4px solid #f0a000;
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+
+    .attention-box__head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .attention-box__icon {
+      font-size: 1.1rem;
+    }
+
+    .attention-box__title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #8a6000;
+    }
+
+    .attention-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .attention-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: #6a4c00;
+      line-height: 1.6;
+    }
+
+    .attention-list li::before {
+      content: '▲';
+      font-size: 0.5rem;
+      color: #f0a000;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    /* =========================================
+       CHECKLIST — CRITÉRIOS DE ENTREGA
+    ========================================= */
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--gray-light);
+      border: 1px solid var(--gray-border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      color: var(--gray-dark);
+      line-height: 1.55;
+    }
+
+    .checklist__box {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--red-main);
+      border-radius: 4px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--red-main);
+      font-size: 0.7rem;
+    }
+
+    /* =========================================
+       TABELA DE ACESSOS
+    ========================================= */
+    .access-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+
+    .access-table th {
+      background: var(--black);
+      color: rgba(255,255,255,0.7);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 11px 16px;
+      text-align: left;
+    }
+
+    .access-table th:first-child {
+      border-radius: var(--radius) 0 0 0;
+    }
+
+    .access-table th:last-child {
+      border-radius: 0 var(--radius) 0 0;
+    }
+
+    .access-table td {
+      padding: 11px 16px;
+      font-size: 0.85rem;
+      color: var(--gray-dark);
+      border-bottom: 1px solid var(--gray-border);
+    }
+
+    .access-table tr:nth-child(even) td {
+      background: var(--gray-light);
+    }
+
+    .access-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .access-badge {
+      display: inline-block;
+      background: var(--red-light);
+      color: var(--red-main);
+      font-size: 0.65rem;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+      border: 1px solid rgba(234,29,44,0.2);
+    }
+
+    /* =========================================
+       PRAZO VISUAL
+    ========================================= */
+    .deadline-banner {
+      background: linear-gradient(135deg, var(--black) 0%, #2a2a2a 100%);
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin-bottom: 16px;
+    }
+
+    .deadline-days {
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .deadline-days__num {
+      font-family: 'Poppins', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: var(--red-main);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .deadline-days__label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-top: 2px;
+    }
+
+    .deadline-sep {
+      width: 1px;
+      height: 56px;
+      background: rgba(255,255,255,0.1);
+      flex-shrink: 0;
+    }
+
+    .deadline-text {
+      flex: 1;
+    }
+
+    .deadline-text p {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+
+    /* =========================================
+       CONDIÇÕES COMERCIAIS
+    ========================================= */
+    .commercial-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .commercial-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .commercial-card__head {
+      padding: 20px 22px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .commercial-card--1 .commercial-card__head {
+      background: var(--black);
+    }
+
+    .commercial-card--2 .commercial-card__head {
+      background: var(--red-main);
+    }
+
+    .commercial-card__icon {
+      font-size: 1.4rem;
+    }
+
+    .commercial-card__label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 2px;
+    }
+
+    .commercial-card__title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .commercial-card__body {
+      background: var(--white);
+      border: 1px solid var(--gray-border);
+      border-top: none;
+      padding: 16px 20px;
+    }
+
+    .commercial-card__desc {
+      font-size: 0.83rem;
+      color: var(--gray-dark);
+      line-height: 1.65;
+    }
+
+    /* =========================================
+       RESULTADO ESPERADO
+    ========================================= */
+    .results-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .result-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--gray-light);
+      border: 1px solid var(--gray-border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .result-item__icon {
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .result-item__text {
+      font-size: 0.85rem;
+      color: var(--gray-dark);
+      line-height: 1.6;
+    }
+
+    .result-item__text strong {
+      display: block;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 3px;
+    }
+
+    /* =========================================
+       CONCLUSÃO
+    ========================================= */
+    .conclusion-box {
+      background: var(--black);
+      border-radius: var(--radius-lg);
+      padding: 36px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .conclusion-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--red-main), var(--red-dark));
+    }
+
+    .conclusion-box::after {
+      content: '';
+      position: absolute;
+      bottom: -40px;
+      right: -40px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 36px solid rgba(234,29,44,0.06);
+    }
+
+    .conclusion-box p {
+      color: rgba(255,255,255,0.65);
+      font-size: 0.93rem;
+      line-height: 1.85;
+      margin-bottom: 16px;
+    }
+
+    .conclusion-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .conclusion-box strong {
+      color: var(--white);
+    }
+
+    .conclusion-highlight {
+      background: rgba(234,29,44,0.12);
+      border: 1px solid rgba(234,29,44,0.2);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-top: 20px;
+    }
+
+    .conclusion-highlight p {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.88rem;
+      margin-bottom: 0;
+    }
+
+    /* =========================================
+       RODAPÉ
+    ========================================= */
+    .page-footer {
+      background: var(--black);
+      padding: 14px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .page-footer__text {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 0.05em;
+    }
+
+    .page-footer__brand {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .page-footer__brand-dot {
+      width: 5px;
+      height: 5px;
+      background: var(--red-main);
+      border-radius: 50%;
+    }
+
+    .page-footer__brand-text {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.2);
+    }
+
+    /* =========================================
+       UTILITÁRIOS
+    ========================================= */
+    .mt-4 { margin-top: 4px; }
+    .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+    .mt-16 { margin-top: 16px; }
+    .mt-24 { margin-top: 24px; }
+    .mb-8 { margin-bottom: 8px; }
+    .mb-12 { margin-bottom: 12px; }
+    .mb-16 { margin-bottom: 16px; }
+    .mb-24 { margin-bottom: 24px; }
+
+    .text-red { color: var(--red-main); }
+
+    .section-divider {
+      height: 1px;
+      background: var(--gray-border);
+      margin: 24px 0;
+    }
+
+    .highlight-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--red-light);
+      border: 1px solid rgba(234,29,44,0.2);
+      color: var(--red-main);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+
+    .info-box {
+      background: #f0f6ff;
+      border: 1px solid #c0d8f0;
+      border-left: 4px solid #3a80c8;
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-top: 16px;
+    }
+
+    .info-box p {
+      color: #2a5080;
+      font-size: 0.85rem;
+      line-height: 1.65;
+    }
+
+    .info-box strong {
+      color: #1a3a60;
+    }
+
+    /* =========================================
+       IMPRESSÃO E PÁGINA A4
+    ========================================= */
+    @media print {
+      body {
+        background: white;
+        margin: 0;
+        padding: 0;
+      }
+
+      .page {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0;
+        box-shadow: none;
+        page-break-after: always;
+      }
+
+      .page:last-child {
+        page-break-after: avoid;
+      }
+
+      .cover {
+        min-height: 297mm;
+      }
+
+      .no-break {
+        page-break-inside: avoid;
+      }
+
+      .page-break {
+        page-break-before: always;
+      }
+
+      @page {
+        size: A4;
+        margin: 0;
+      }
+    }
+
+    /* Fallback fonts sem Google Fonts */
+    @supports not (font-family: 'Poppins') {
+      h1, h2, h3, h4, h5, .cover__title, .section-title, .timeline-title {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- =========================================
+     PÁGINA 1 — CAPA
+========================================= -->
+<div class="page">
+  <div class="cover">
+    <div class="cover__noise"></div>
+    <div class="cover__stripe"></div>
+    <div class="cover__accent-bar"></div>
+    <div class="cover__geo"></div>
+    <div class="cover__geo2"></div>
+
+    <div class="cover__inner">
+      <div class="cover__top">
+        <div class="cover__brand">
+          <div class="cover__brand-dot"></div>
+          <span class="cover__brand-name">Pastel da Camila</span>
+        </div>
+        <span class="cover__date-badge">Abril de 2026</span>
+      </div>
+
+      <div class="cover__main">
+        <span class="cover__tag">Documento Executivo &amp; Operacional</span>
+
+        <h1 class="cover__title">
+          Imigração e<br>
+          <span>Implantação</span><br>
+          Saipos
+        </h1>
+
+        <div class="cover__divider"></div>
+
+        <p class="cover__subtitle">
+          Projeto de centralização operacional, integração de canais, estruturação de estoque e padronização de vendas para a operação Pastel da Camila.
+        </p>
+
+        <div class="cover__info-grid">
+          <div class="cover__info-item">
+            <div class="cover__info-label">Operação</div>
+            <div class="cover__info-value">Pastel da Camila</div>
+          </div>
+          <div class="cover__info-item">
+            <div class="cover__info-label">Sistema Central</div>
+            <div class="cover__info-value">Saipos</div>
+          </div>
+          <div class="cover__info-item">
+            <div class="cover__info-label">Prazo Estimado</div>
+            <div class="cover__info-value">30 dias</div>
+          </div>
+          <div class="cover__info-item">
+            <div class="cover__info-label">Responsável Técnica</div>
+            <div class="cover__info-value">Milena</div>
+          </div>
+          <div class="cover__info-item">
+            <div class="cover__info-label">Supervisão</div>
+            <div class="cover__info-value">Camila</div>
+          </div>
+          <div class="cover__info-item">
+            <div class="cover__info-label">Canais Integrados</div>
+            <div class="cover__info-value">3 plataformas</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cover__footer">
+        <span class="cover__footer-text">Confidencial · Uso interno · Imigração e Implantação Saipos</span>
+        <div class="cover__footer-dot"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================
+     PÁGINA 2 — SUMÁRIO
+========================================= -->
+<div class="page inner-page">
+  <div class="page-header">
+    <div class="page-header__section">
+      <div class="page-header__dot"></div>
+      <span class="page-header__label">Imigração e Implantação Saipos</span>
+    </div>
+    <span class="page-header__page-num">SUMÁRIO</span>
+  </div>
+
+  <div class="page-content">
+    <div class="section-eyebrow">Índice de Conteúdo</div>
+    <h2 class="section-title">Sumário <span>do Documento</span></h2>
+    <p class="section-intro">Este documento apresenta o escopo, a metodologia, as responsabilidades e as condições do projeto de implantação e integração do Saipos para a operação Pastel da Camila.</p>
+
+    <ul class="toc-list">
+      <li>
+        <span class="toc-num">01</span>
+        <span class="toc-label">Apresentação Executiva</span>
+        <span class="toc-dots"></span>
+        <span class="toc-page">03</span>
+      </li>
+      <li>
+        <span class="toc-num">02</span>
+        <span class="toc-label">Contexto Atual da Operação</span>
+        <span class="toc-dots"></span>
+        <span class="toc-page">03</span>
+      </li>
+      <li>
+        <span class="toc-num">03</span>
+        <span class="toc-label">Problemas Atuais Identificados</span>
+        <span class="toc-dots"></span>
+        <span class="toc-page">04</span>
+      </li>
+      <li>
+        <span class="toc-num">04</span>
+        <span class="toc-label">Objetivo do Projeto</span>
+        <span class="toc-dots"></span>
+        <span class="toc-page">04</span>
+      </li>
+      <li>
+        <span class="toc-num">05</span>
+        <span class="toc-label">Escopo do Projeto</span>
+        <span class="toc-dots"></span>
+        <span class="toc-page">05</span>
+      </li>
+      <li>
+        <span class="toc-num">06</span>
+        <span class="toc-label">Metodologia de Implantação</span>
+        <span class="toc-dots"></span>
+        <span class="toc-page">06</span>
+      </li>
+      <li>
+        <span class="toc-num">07</span>
+        <span class="toc-label">Responsáveis pela Implantação</span>
+        <span class="toc-dots"></span>
+        <span class="toc-page">07</span>
+      </li>
+      <li>
+        <span class="toc-num">08</span>
+        <span class="toc-label">Condições e Dependências do Projeto</span>
+        <span class="toc-dots"></span>
+        <span class="toc-page">08</span>
+      </li>
+      <li>
+        <span class="toc-num">09</span>
+        <span class="toc-label">Prazo Estimado</span>
+        <span class="toc-dots"></span>
+        <span class="toc-page">08</span>
+      </li>
+      <li>
+        <span class="toc-num">10</span>
+        <span class="toc-label">Critérios de Entrega e Aceite</span>
+        <span class="toc-dots"></span>
+        <span class="toc-page">09</span>
+      </li>
+      <li>
+        <span class="toc-num">11</span>
+        <span class="toc-label">Condições Comerciais</span>
+        <span class="toc-dots"></span>
+        <span class="toc-page">09</span>
+      </li>
+      <li>
+        <span class="toc-num">12</span>
+        <span class="toc-label">Resultado Esperado</span>
+        <span class="toc-dots"></span>
+        <span class="toc-page">10</span>
+      </li>
+      <li>
+        <span class="toc-num">13</span>
+        <span class="toc-label">Conclusão Executiva</span>
+        <span class="toc-dots"></span>
+        <span class="toc-page">10</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="page-footer">
+    <span class="page-footer__text">Imigração e Implantação Saipos · Pastel da Camila · Abril 2026</span>
+    <div class="page-footer__brand">
+      <div class="page-footer__brand-dot"></div>
+      <span class="page-footer__brand-text">Confidencial</span>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================
+     PÁGINA 3 — APRESENTAÇÃO EXECUTIVA + CONTEXTO
+========================================= -->
+<div class="page inner-page">
+  <div class="page-header">
+    <div class="page-header__section">
+      <div class="page-header__dot"></div>
+      <span class="page-header__label">Imigração e Implantação Saipos</span>
+    </div>
+    <span class="page-header__page-num">01 · 02</span>
+  </div>
+
+  <div class="page-content">
+
+    <!-- Seção 01 — Apresentação -->
+    <div class="section-eyebrow">01 — Apresentação</div>
+    <h2 class="section-title">Apresentação <span>Executiva</span></h2>
+    <p style="font-size:0.92rem; color:#444; line-height:1.8; margin-bottom:14px;">
+      Este documento formaliza o escopo, a metodologia e as condições do projeto de <strong>Imigração e Implantação Saipos</strong> para a operação <strong>Pastel da Camila</strong>. O material foi elaborado com base no contexto operacional atual da loja e tem como propósito orientar, de forma clara e estruturada, todas as partes envolvidas no processo de centralização tecnológica da operação.
+    </p>
+    <p style="font-size:0.92rem; color:#444; line-height:1.8; margin-bottom:0;">
+      O projeto parte do diagnóstico de uma operação que hoje depende de múltiplas plataformas sem integração plena, gerando fragmentação de dados, dificuldade de gestão e perda de eficiência. A proposta é construir, de forma progressiva e segura, um ambiente centralizado no Saipos, com canais integrados, estoque estruturado e equipe treinada para operar a nova realidade.
+    </p>
+
+    <div class="section-divider"></div>
+
+    <!-- Seção 02 — Contexto -->
+    <div class="section-eyebrow">02 — Contexto</div>
+    <h2 class="section-title">Contexto Atual <span>da Operação</span></h2>
+    <p style="font-size:0.92rem; color:#444; line-height:1.8; margin-bottom:16px;">
+      Atualmente, a operação do Pastel da Camila opera por meio de três fluxos distintos de atendimento, cada um com seu próprio caminho de pedido, produção e entrega. Essa estrutura, embora funcional, gera pontos de desconexão que impactam a gestão e a visão unificada do negócio.
+    </p>
+
+    <div class="flow-grid">
+      <div class="flow-card">
+        <div class="flow-card__head">
+          <div class="flow-card__head-icon">🛵</div>
+          <span class="flow-card__head-title">Pedido via iFood</span>
+        </div>
+        <div class="flow-card__body">
+          <div class="flow-step">
+            <span class="flow-step__arrow">▶</span>
+            <span class="flow-step__text">Pedido recebido pelo iFood</span>
+          </div>
+          <div class="flow-step">
+            <span class="flow-step__arrow">▶</span>
+            <span class="flow-step__text">Impressão automática do pedido</span>
+          </div>
+          <div class="flow-step">
+            <span class="flow-step__arrow">▶</span>
+            <span class="flow-step__text">Encaminhado direto à produção</span>
+          </div>
+          <div class="flow-step">
+            <span class="flow-step__arrow">▶</span>
+            <span class="flow-step__text">Entrega no modelo <strong>full</strong> (iFood Entregadores)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-card">
+        <div class="flow-card__head">
+          <div class="flow-card__head-icon">📱</div>
+          <span class="flow-card__head-title">Pedido via Web Cardápio</span>
+        </div>
+        <div class="flow-card__body">
+          <div class="flow-step">
+            <span class="flow-step__arrow">▶</span>
+            <span class="flow-step__text">Pedido via Web Cardápio / Cardápinho WhatsApp</span>
+          </div>
+          <div class="flow-step">
+            <span class="flow-step__arrow">▶</span>
+            <span class="flow-step__text">Impressão automática do pedido</span>
+          </div>
+          <div class="flow-step">
+            <span class="flow-step__arrow">▶</span>
+            <span class="flow-step__text">Encaminhado à produção</span>
+          </div>
+          <div class="flow-step">
+            <span class="flow-step__arrow">▶</span>
+            <span class="flow-step__text">Entrega realizada pela <strong>Osasco Express</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-card">
+        <div class="flow-card__head">
+          <div class="flow-card__head-icon">🏪</div>
+          <span class="flow-card__head-title">Salão / PDV Saipos</span>
+        </div>
+        <div class="flow-card__body">
+          <div class="flow-step">
+            <span class="flow-step__arrow">▶</span>
+            <span class="flow-step__text">Venda no caixa do salão (PDV Saipos)</span>
+          </div>
+          <div class="flow-step">
+            <span class="flow-step__arrow">▶</span>
+            <span class="flow-step__text">Pedido gerado e impresso</span>
+          </div>
+          <div class="flow-step">
+            <span class="flow-step__arrow">▶</span>
+            <span class="flow-step__text">Produção executa o pedido</span>
+          </div>
+          <div class="flow-step">
+            <span class="flow-step__arrow">▶</span>
+            <span class="flow-step__text">Pedido servido em bandeja no salão ou entregue para viagem</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box mt-16">
+      <p>
+        <strong>Ponto estratégico relevante:</strong> O principal valor operacional do Web Cardápio hoje está no <strong>Cardápinho integrado ao WhatsApp</strong>, que permite ao cliente realizar pedidos diretamente pelo aplicativo de mensagens, funcionando como um mini PDV dentro da conversa. Esse recurso tem relevância direta para o atendimento e deve ser considerado com atenção durante a fase de migração, para que nenhum canal de venda ativo seja desativado de forma abrupta.
+      </p>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span class="page-footer__text">Imigração e Implantação Saipos · Pastel da Camila · Abril 2026</span>
+    <div class="page-footer__brand">
+      <div class="page-footer__brand-dot"></div>
+      <span class="page-footer__brand-text">Confidencial</span>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================
+     PÁGINA 4 — PROBLEMAS + OBJETIVO
+========================================= -->
+<div class="page inner-page">
+  <div class="page-header">
+    <div class="page-header__section">
+      <div class="page-header__dot"></div>
+      <span class="page-header__label">Imigração e Implantação Saipos</span>
+    </div>
+    <span class="page-header__page-num">03 · 04</span>
+  </div>
+
+  <div class="page-content">
+
+    <!-- Seção 03 — Problemas -->
+    <div class="section-eyebrow">03 — Diagnóstico</div>
+    <h2 class="section-title">Problemas Atuais <span>Identificados</span></h2>
+    <p class="section-intro">
+      O levantamento da operação revelou um conjunto de problemas estruturais que comprometem a gestão, a eficiência e a escalabilidade da loja. Os itens abaixo representam os principais pontos de atenção que o projeto visa resolver.
+    </p>
+
+    <ul class="problems-list">
+      <li>Operação fragmentada entre múltiplas plataformas sem integração plena</li>
+      <li>Ausência de visão unificada de vendas em tempo real</li>
+      <li>Clientes distribuídos em canais diferentes sem rastreio centralizado</li>
+      <li>Cardápios sujeitos a divergência entre plataformas</li>
+      <li>Dificuldade de gestão centralizada do negócio</li>
+      <li>Dependência excessiva de processos manuais no estoque</li>
+      <li>Estoque sem estrutura confiável para baixa automática</li>
+      <li>Equipe de estoque sem uso efetivo do sistema Saipos</li>
+      <li>Dependência ainda ativa do Web Cardápio para vendas externas</li>
+      <li>Ausência de um único painel de gestão comercial e operacional confiável</li>
+    </ul>
+
+    <div class="section-divider"></div>
+
+    <!-- Seção 04 — Objetivo -->
+    <div class="section-eyebrow">04 — Objetivo Central</div>
+    <h2 class="section-title">Objetivo <span>do Projeto</span></h2>
+    <p class="section-intro">
+      O objetivo central do projeto é <strong>centralizar progressivamente a operação no Saipos</strong>, integrando os canais ativos, estruturando o estoque e padronizando os processos de venda — criando a base necessária para reduzir a dependência de múltiplas plataformas e consolidar a gestão da loja em um único ambiente confiável.
+    </p>
+
+    <ul class="objectives-list">
+      <li>
+        <span class="obj-num">01</span>
+        Centralizar a operação no Saipos como sistema principal de gestão e vendas
+      </li>
+      <li>
+        <span class="obj-num">02</span>
+        Integrar os canais ativos (iFood, Web Cardápio e Osasco Express) na fase inicial do projeto
+      </li>
+      <li>
+        <span class="obj-num">03</span>
+        Revisar, corrigir e estruturar o estoque no Saipos com baixa automática coerente
+      </li>
+      <li>
+        <span class="obj-num">04</span>
+        Impedir a venda de itens sem estoque disponível pelo sistema
+      </li>
+      <li>
+        <span class="obj-num">05</span>
+        Treinar a equipe de estoque para abandonar listas manuais e operar dentro do sistema
+      </li>
+      <li>
+        <span class="obj-num">06</span>
+        Padronizar o cardápio em todos os canais integrados
+      </li>
+      <li>
+        <span class="obj-num">07</span>
+        Migrar progressivamente os clientes do Web Cardápio para o link de compra direto do Saipos
+      </li>
+      <li>
+        <span class="obj-num">08</span>
+        Preparar a operação para, no futuro, eliminar a dependência do Web Cardápio
+      </li>
+    </ul>
+  </div>
+
+  <div class="page-footer">
+    <span class="page-footer__text">Imigração e Implantação Saipos · Pastel da Camila · Abril 2026</span>
+    <div class="page-footer__brand">
+      <div class="page-footer__brand-dot"></div>
+      <span class="page-footer__brand-text">Confidencial</span>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================
+     PÁGINA 5 — ESCOPO
+========================================= -->
+<div class="page inner-page">
+  <div class="page-header">
+    <div class="page-header__section">
+      <div class="page-header__dot"></div>
+      <span class="page-header__label">Imigração e Implantação Saipos</span>
+    </div>
+    <span class="page-header__page-num">05 · Escopo</span>
+  </div>
+
+  <div class="page-content">
+    <div class="section-eyebrow">05 — Escopo</div>
+    <h2 class="section-title">Escopo <span>do Projeto</span></h2>
+    <p class="section-intro">
+      O escopo do projeto abrange três grandes dimensões: integração de canais, gestão de estoque e acessos administrativos. Cada área possui entregáveis claros e está orientada a garantir que a operação funcione de forma centralizada no Saipos ao final da implantação.
+    </p>
+
+    <!-- Integrações -->
+    <div class="highlight-pill">🔗 Integrações Previstas na Fase Inicial</div>
+
+    <div class="cards-grid cards-grid--3 mb-24">
+      <div class="card" style="border-top: 3px solid var(--red-main);">
+        <div style="font-size:1.4rem; margin-bottom:10px;">🛵</div>
+        <div style="font-family:'Poppins',sans-serif; font-size:0.85rem; font-weight:700; color:var(--black); margin-bottom:6px;">iFood + Saipos</div>
+        <p style="font-size:0.8rem; color:var(--gray-mid); line-height:1.55;">Integração do principal canal de delivery da operação ao Saipos, com pedidos refletidos em tempo real no sistema.</p>
+      </div>
+      <div class="card" style="border-top: 3px solid var(--red-main);">
+        <div style="font-size:1.4rem; margin-bottom:10px;">📱</div>
+        <div style="font-family:'Poppins',sans-serif; font-size:0.85rem; font-weight:700; color:var(--black); margin-bottom:6px;">Web Cardápio + Saipos</div>
+        <p style="font-size:0.8rem; color:var(--gray-mid); line-height:1.55;">Integração do canal Web Cardápio — incluindo o Cardápinho via WhatsApp — ao Saipos, garantindo coexistência segura no início do projeto.</p>
+      </div>
+      <div class="card" style="border-top: 3px solid var(--red-main);">
+        <div style="font-size:1.4rem; margin-bottom:10px;">🚗</div>
+        <div style="font-family:'Poppins',sans-serif; font-size:0.85rem; font-weight:700; color:var(--black); margin-bottom:6px;">Osasco Express + Saipos</div>
+        <p style="font-size:0.8rem; color:var(--gray-mid); line-height:1.55;">Integração da logística da Osasco Express ao Saipos, garantindo rastreabilidade das entregas dentro da plataforma central.</p>
+      </div>
+    </div>
+
+    <!-- Estoque -->
+    <div class="highlight-pill">📦 Escopo de Estoque</div>
+
+    <p style="font-size:0.92rem; color:#444; line-height:1.8; margin-bottom:16px;">
+      A estruturação do estoque é um dos pilares centrais deste projeto. Atualmente, a operação depende de listas manuais e não possui baixa automática confiável no Saipos. O escopo de estoque prevê uma revisão completa e a implementação das configurações necessárias para que o controle ocorra de forma automática e integrada à operação.
+    </p>
+
+    <div class="cards-grid cards-grid--2">
+      <div class="card card--gray">
+        <div style="font-family:'Poppins',sans-serif; font-size:0.8rem; font-weight:700; color:var(--black); margin-bottom:10px;">🔍 Diagnóstico e Correção</div>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:7px;">
+          <li style="font-size:0.82rem; color:var(--gray-dark); display:flex; gap:8px; align-items:flex-start;"><span style="color:var(--red-main); flex-shrink:0;">▸</span> Revisão completa do estoque atual no Saipos</li>
+          <li style="font-size:0.82rem; color:var(--gray-dark); display:flex; gap:8px; align-items:flex-start;"><span style="color:var(--red-main); flex-shrink:0;">▸</span> Ajuste e correção da estrutura de cadastro de produtos</li>
+          <li style="font-size:0.82rem; color:var(--gray-dark); display:flex; gap:8px; align-items:flex-start;"><span style="color:var(--red-main); flex-shrink:0;">▸</span> Configuração das regras de baixa automática por venda</li>
+        </ul>
+      </div>
+      <div class="card card--gray">
+        <div style="font-family:'Poppins',sans-serif; font-size:0.8rem; font-weight:700; color:var(--black); margin-bottom:10px;">🚫 Controle e Bloqueio</div>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:7px;">
+          <li style="font-size:0.82rem; color:var(--gray-dark); display:flex; gap:8px; align-items:flex-start;"><span style="color:var(--red-main); flex-shrink:0;">▸</span> Bloqueio automático de venda para itens sem estoque</li>
+          <li style="font-size:0.82rem; color:var(--gray-dark); display:flex; gap:8px; align-items:flex-start;"><span style="color:var(--red-main); flex-shrink:0;">▸</span> Eliminação progressiva da lista manual diária</li>
+          <li style="font-size:0.82rem; color:var(--gray-dark); display:flex; gap:8px; align-items:flex-start;"><span style="color:var(--red-main); flex-shrink:0;">▸</span> Treinamento da equipe de estoque para operar no sistema</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Acessos -->
+    <div class="highlight-pill mt-24">🔑 Acessos Administrativos Necessários</div>
+
+    <p style="font-size:0.88rem; color:#444; line-height:1.8; margin-bottom:14px;">
+      Para que a implantação ocorra de forma segura e completa, é necessário que a responsável técnica pela implantação tenha acesso administrativo a todos os sistemas envolvidos. A liberação desses acessos é uma dependência crítica do projeto e deve ser providenciada antes do início da execução.
+    </p>
+
+    <table class="access-table">
+      <thead>
+        <tr>
+          <th>Sistema / Plataforma</th>
+          <th>Tipo de Acesso</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Saipos</strong></td>
+          <td>Administrador completo</td>
+          <td><span class="access-badge">Necessário</span></td>
+        </tr>
+        <tr>
+          <td><strong>iFood</strong></td>
+          <td>Administrador da conta</td>
+          <td><span class="access-badge">Necessário</span></td>
+        </tr>
+        <tr>
+          <td><strong>Web Cardápio</strong></td>
+          <td>Administrador do painel</td>
+          <td><span class="access-badge">Necessário</span></td>
+        </tr>
+        <tr>
+          <td><strong>Osasco Express</strong></td>
+          <td>Acesso ao painel de gestão</td>
+          <td><span class="access-badge">Necessário</span></td>
+        </tr>
+        <tr>
+          <td><strong>Demais acessos operacionais</strong></td>
+          <td>Conforme necessidade identificada no diagnóstico</td>
+          <td><span class="access-badge">A levantar</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="page-footer">
+    <span class="page-footer__text">Imigração e Implantação Saipos · Pastel da Camila · Abril 2026</span>
+    <div class="page-footer__brand">
+      <div class="page-footer__brand-dot"></div>
+      <span class="page-footer__brand-text">Confidencial</span>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================
+     PÁGINA 6 — METODOLOGIA
+========================================= -->
+<div class="page inner-page">
+  <div class="page-header">
+    <div class="page-header__section">
+      <div class="page-header__dot"></div>
+      <span class="page-header__label">Imigração e Implantação Saipos</span>
+    </div>
+    <span class="page-header__page-num">06 · Metodologia</span>
+  </div>
+
+  <div class="page-content">
+    <div class="section-eyebrow">06 — Metodologia</div>
+    <h2 class="section-title">Metodologia de <span>Implantação</span></h2>
+    <p class="section-intro">
+      O projeto segue uma metodologia estruturada em seis fases sequenciais, projetadas para garantir segurança, rastreabilidade e qualidade em cada etapa do processo. Nenhuma fase é iniciada sem a validação da anterior.
+    </p>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-left">
+          <div class="timeline-badge">F1</div>
+        </div>
+        <div class="timeline-right">
+          <div class="timeline-phase">Fase 1</div>
+          <div class="timeline-title">Diagnóstico e Preparação</div>
+          <ul class="timeline-steps">
+            <li>Levantamento técnico completo</li>
+            <li>Análise da operação atual</li>
+            <li>Conferência dos fluxos existentes</li>
+            <li>Mapeamento de todos os canais ativos</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-left">
+          <div class="timeline-badge">F2</div>
+        </div>
+        <div class="timeline-right">
+          <div class="timeline-phase">Fase 2</div>
+          <div class="timeline-title">Backup e Segurança</div>
+          <ul class="timeline-steps">
+            <li>Backup completo do Web Cardápio</li>
+            <li>Backup completo do Saipos</li>
+            <li>Validação de segurança antes de qualquer alteração</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-left">
+          <div class="timeline-badge">F3</div>
+        </div>
+        <div class="timeline-right">
+          <div class="timeline-phase">Fase 3</div>
+          <div class="timeline-title">Acessos Administrativos</div>
+          <ul class="timeline-steps">
+            <li>Criação de admin no Saipos</li>
+            <li>Criação de admin no iFood</li>
+            <li>Criação de admin no Web Cardápio</li>
+            <li>Criação de acesso na Osasco Express</li>
+            <li>Demais acessos conforme necessidade</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-left">
+          <div class="timeline-badge">F4</div>
+        </div>
+        <div class="timeline-right">
+          <div class="timeline-phase">Fase 4</div>
+          <div class="timeline-title">Estruturação e Parametrização</div>
+          <ul class="timeline-steps">
+            <li>Revisão e correção de produtos</li>
+            <li>Parametrização do estoque</li>
+            <li>Ajuste de processos operacionais</li>
+            <li>Definição de regras de venda</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-left">
+          <div class="timeline-badge">F5</div>
+        </div>
+        <div class="timeline-right">
+          <div class="timeline-phase">Fase 5</div>
+          <div class="timeline-title">Integração e Testes</div>
+          <ul class="timeline-steps">
+            <li>Testes de pedidos em todos os canais</li>
+            <li>Testes de impressão</li>
+            <li>Testes de baixa de estoque</li>
+            <li>Testes de bloqueio por item sem estoque</li>
+            <li>Validação com a equipe operacional</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-left">
+          <div class="timeline-badge" style="background: var(--gray-dark);">F6</div>
+        </div>
+        <div class="timeline-right">
+          <div class="timeline-phase">Fase 6</div>
+          <div class="timeline-title">Implantação Assistida</div>
+          <ul class="timeline-steps">
+            <li>Entrada em operação controlada</li>
+            <li>Acompanhamento em tempo real</li>
+            <li>Correções finas pós-entrada</li>
+            <li>Validação final e aceite</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="info-box mt-8">
+      <p>
+        <strong>Importante:</strong> Durante a fase inicial, os sistemas poderão coexistir integrados sem interrupção das vendas. A direção estratégica do projeto é, progressivamente, consolidar o Saipos como ferramenta principal e reduzir as dependências externas ao longo da execução.
+      </p>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span class="page-footer__text">Imigração e Implantação Saipos · Pastel da Camila · Abril 2026</span>
+    <div class="page-footer__brand">
+      <div class="page-footer__brand-dot"></div>
+      <span class="page-footer__brand-text">Confidencial</span>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================
+     PÁGINA 7 — RESPONSÁVEIS
+========================================= -->
+<div class="page inner-page">
+  <div class="page-header">
+    <div class="page-header__section">
+      <div class="page-header__dot"></div>
+      <span class="page-header__label">Imigração e Implantação Saipos</span>
+    </div>
+    <span class="page-header__page-num">07 · Responsáveis</span>
+  </div>
+
+  <div class="page-content">
+    <div class="section-eyebrow">07 — Equipe</div>
+    <h2 class="section-title">Responsáveis pela <span>Implantação</span></h2>
+    <p class="section-intro">
+      O projeto conta com uma equipe de três pessoas, cada uma com papel definido e responsabilidades claras. A estrutura garante execução técnica qualificada, suporte operacional e supervisão estratégica ao longo de todas as fases.
+    </p>
+
+    <div class="team-grid">
+
+      <div class="team-card team-card--milena no-break">
+        <div class="team-card__head">
+          <div class="team-card__avatar">M</div>
+          <div class="team-card__name">Milena</div>
+          <span class="team-card__role-badge">Responsável Técnica</span>
+        </div>
+        <div class="team-card__body">
+          <p class="team-card__desc">
+            Responsável contratada pela implantação técnica do projeto. Conduz as configurações, organiza o processo de migração, realiza os testes operacionais e valida a entrega final. É o ponto focal de execução durante todas as fases do projeto.
+          </p>
+        </div>
+      </div>
+
+      <div class="team-card team-card--bruna no-break">
+        <div class="team-card__head">
+          <div class="team-card__avatar">B</div>
+          <div class="team-card__name">Bruna</div>
+          <span class="team-card__role-badge">Apoio à Implantação</span>
+        </div>
+        <div class="team-card__body">
+          <p class="team-card__desc">
+            Responsável pelo apoio à implantação, suporte de informações e alinhamento operacional. Atua como elo entre a execução técnica e as necessidades do projeto, garantindo que o fluxo de informações necessário esteja sempre disponível.
+          </p>
+        </div>
+      </div>
+
+      <div class="team-card team-card--camila no-break">
+        <div class="team-card__head">
+          <div class="team-card__avatar">C</div>
+          <div class="team-card__name">Camila</div>
+          <span class="team-card__role-badge">Supervisão e Aprovação</span>
+        </div>
+        <div class="team-card__body">
+          <p class="team-card__desc">
+            Responsável pela supervisão geral do projeto, validação das decisões estratégicas, aprovação das etapas concluídas e definição final das prioridades da operação. Autoridade máxima de aceite e conclusão do projeto.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- Seção 08 — Condições e Dependências -->
+    <div class="section-eyebrow">08 — Condições e Dependências</div>
+    <h2 class="section-title">Condições e <span>Dependências do Projeto</span></h2>
+    <p style="font-size:0.88rem; color:#444; line-height:1.8; margin-bottom:14px;">
+      O projeto pressupõe uma série de condições que estão fora do controle direto da equipe de implantação. Seu atendimento por parte da operação é fundamental para que os prazos e entregas sejam cumpridos conforme planejado.
+    </p>
+
+    <div class="attention-box">
+      <div class="attention-box__head">
+        <span class="attention-box__icon">⚠️</span>
+        <span class="attention-box__title">Atenção — Dependências Operacionais Críticas</span>
+      </div>
+      <ul class="attention-list">
+        <li>O projeto depende da liberação de acessos administrativos em todos os sistemas listados no escopo. Sem esses acessos, nenhuma configuração pode ser iniciada.</li>
+        <li>O envio correto e completo das informações necessárias pela operação da loja é condição indispensável para o progresso do projeto.</li>
+        <li>A disponibilidade da equipe da loja para participar dos testes, validações e treinamentos é essencial para o cumprimento das fases previstas.</li>
+        <li>Atrasos causados por pendências da loja, falta de informação, indisponibilidade da equipe ou limitações externas podem impactar diretamente o prazo final de entrega do projeto.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span class="page-footer__text">Imigração e Implantação Saipos · Pastel da Camila · Abril 2026</span>
+    <div class="page-footer__brand">
+      <div class="page-footer__brand-dot"></div>
+      <span class="page-footer__brand-text">Confidencial</span>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================
+     PÁGINA 8 — PRAZO + CRITÉRIOS
+========================================= -->
+<div class="page inner-page">
+  <div class="page-header">
+    <div class="page-header__section">
+      <div class="page-header__dot"></div>
+      <span class="page-header__label">Imigração e Implantação Saipos</span>
+    </div>
+    <span class="page-header__page-num">09 · 10</span>
+  </div>
+
+  <div class="page-content">
+
+    <!-- Prazo -->
+    <div class="section-eyebrow">09 — Prazo</div>
+    <h2 class="section-title">Prazo <span>Estimado</span></h2>
+    <p style="font-size:0.88rem; color:#444; line-height:1.8; margin-bottom:16px;">
+      O prazo estimado para a conclusão completa do projeto é de <strong>30 dias corridos</strong> a partir do início formal da execução — condicionado ao atendimento das dependências listadas na seção anterior. Eventuais pendências operacionais, técnicas ou de informações por parte do cliente podem impactar diretamente esse prazo, sendo necessária a readequação do cronograma de acordo com as condições reais encontradas.
+    </p>
+
+    <div class="deadline-banner">
+      <div class="deadline-days">
+        <div class="deadline-days__num">30</div>
+        <div class="deadline-days__label">dias estimados</div>
+      </div>
+      <div class="deadline-sep"></div>
+      <div class="deadline-text">
+        <p>O prazo é calculado a partir do início formal da execução e considera a disponibilidade da equipe, a liberação de acessos e o fornecimento das informações necessárias por parte da operação. Caso haja dependências não resolvidas, o prazo será ampliado proporcionalmente ao impacto identificado.</p>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- Critérios de Entrega -->
+    <div class="section-eyebrow">10 — Critérios de Aceite</div>
+    <h2 class="section-title">Critérios de Entrega <span>e Aceite</span></h2>
+    <p style="font-size:0.88rem; color:#444; line-height:1.8; margin-bottom:16px;">
+      O projeto será considerado concluído e entregue somente após a validação de todos os critérios listados abaixo. A entrega parcial não configura conclusão do projeto. Todos os pontos devem ser verificados e aprovados pela supervisão responsável.
+    </p>
+
+    <ul class="checklist">
+      <li>
+        <div class="checklist__box">✓</div>
+        <div>
+          <strong style="font-family:'Poppins',sans-serif; font-size:0.82rem; display:block; margin-bottom:3px;">Integração dos canais previstos</strong>
+          iFood, Web Cardápio e Osasco Express integrados ao Saipos e operando de forma estável e validada.
+        </div>
+      </li>
+      <li>
+        <div class="checklist__box">✓</div>
+        <div>
+          <strong style="font-family:'Poppins',sans-serif; font-size:0.82rem; display:block; margin-bottom:3px;">Operação refletida corretamente no Saipos</strong>
+          Todos os pedidos dos canais integrados aparecem corretamente no Saipos, sem falhas, duplicações ou omissões.
+        </div>
+      </li>
+      <li>
+        <div class="checklist__box">✓</div>
+        <div>
+          <strong style="font-family:'Poppins',sans-serif; font-size:0.82rem; display:block; margin-bottom:3px;">Estoque funcionando com baixa automática coerente</strong>
+          As baixas de estoque ocorrem automaticamente conforme produção e venda, sem necessidade de ajuste manual.
+        </div>
+      </li>
+      <li>
+        <div class="checklist__box">✓</div>
+        <div>
+          <strong style="font-family:'Poppins',sans-serif; font-size:0.82rem; display:block; margin-bottom:3px;">Bloqueio de venda de itens indisponíveis</strong>
+          O sistema impede automaticamente a venda de produtos sem estoque, em todos os canais integrados.
+        </div>
+      </li>
+      <li>
+        <div class="checklist__box">✓</div>
+        <div>
+          <strong style="font-family:'Poppins',sans-serif; font-size:0.82rem; display:block; margin-bottom:3px;">Equipe orientada no novo fluxo operacional</strong>
+          A equipe de estoque foi treinada e está apta a operar dentro do Saipos, sem dependência de processos manuais.
+        </div>
+      </li>
+      <li>
+        <div class="checklist__box">✓</div>
+        <div>
+          <strong style="font-family:'Poppins',sans-serif; font-size:0.82rem; display:block; margin-bottom:3px;">Operação apta para continuidade do processo de migração</strong>
+          A loja está estruturada e preparada para avançar nas próximas etapas de migração, incluindo a futura eliminação do Web Cardápio.
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="page-footer">
+    <span class="page-footer__text">Imigração e Implantação Saipos · Pastel da Camila · Abril 2026</span>
+    <div class="page-footer__brand">
+      <div class="page-footer__brand-dot"></div>
+      <span class="page-footer__brand-text">Confidencial</span>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================
+     PÁGINA 9 — CONDIÇÕES COMERCIAIS + RESULTADO + CONCLUSÃO
+========================================= -->
+<div class="page inner-page">
+  <div class="page-header">
+    <div class="page-header__section">
+      <div class="page-header__dot"></div>
+      <span class="page-header__label">Imigração e Implantação Saipos</span>
+    </div>
+    <span class="page-header__page-num">11 · 12 · 13</span>
+  </div>
+
+  <div class="page-content">
+
+    <!-- Condições Comerciais -->
+    <div class="section-eyebrow">11 — Condições Comerciais</div>
+    <h2 class="section-title">Condições <span>Comerciais</span></h2>
+    <p style="font-size:0.88rem; color:#444; line-height:1.8; margin-bottom:16px;">
+      O projeto possui uma estrutura de pagamento em duas etapas, vinculada ao início e à entrega final. Essa modelagem garante comprometimento mútuo e alinha o interesse financeiro à conclusão bem-sucedida do projeto.
+    </p>
+
+    <div class="commercial-grid">
+      <div class="commercial-card commercial-card--1">
+        <div class="commercial-card__head">
+          <span class="commercial-card__icon">🟢</span>
+          <div>
+            <div class="commercial-card__label">Etapa 01</div>
+            <div class="commercial-card__title">Pagamento Inicial</div>
+          </div>
+        </div>
+        <div class="commercial-card__body">
+          <p class="commercial-card__desc">
+            Realizado no início do projeto, antes da execução das primeiras fases. Confirma o compromisso de ambas as partes e viabiliza o início formal dos trabalhos de diagnóstico, backup e preparação.
+          </p>
+        </div>
+      </div>
+
+      <div class="commercial-card commercial-card--2">
+        <div class="commercial-card__head">
+          <span class="commercial-card__icon">✅</span>
+          <div>
+            <div class="commercial-card__label">Etapa 02</div>
+            <div class="commercial-card__title">Pagamento na Entrega</div>
+          </div>
+        </div>
+        <div class="commercial-card__body">
+          <p class="commercial-card__desc">
+            Realizado ao final do projeto, após a validação de todos os critérios de entrega e aceite descritos neste documento. O pagamento final está condicionado à aprovação formal da entrega pela supervisão responsável.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- Resultado Esperado -->
+    <div class="section-eyebrow">12 — Resultado</div>
+    <h2 class="section-title">Resultado <span>Esperado</span></h2>
+
+    <div class="results-grid">
+      <div class="result-item">
+        <span class="result-item__icon">📊</span>
+        <div class="result-item__text">
+          <strong>Operação centralizada e visível</strong>
+          Gestão unificada de pedidos, estoque e vendas em um único painel confiável.
+        </div>
+      </div>
+      <div class="result-item">
+        <span class="result-item__icon">🔄</span>
+        <div class="result-item__text">
+          <strong>Menos retrabalho operacional</strong>
+          Automações reduzem intervenções manuais no dia a dia da operação.
+        </div>
+      </div>
+      <div class="result-item">
+        <span class="result-item__icon">📦</span>
+        <div class="result-item__text">
+          <strong>Controle de estoque confiável</strong>
+          Baixa automática, bloqueio por indisponibilidade e visão em tempo real do estoque.
+        </div>
+      </div>
+      <div class="result-item">
+        <span class="result-item__icon">📉</span>
+        <div class="result-item__text">
+          <strong>Menos dependência de plataformas externas</strong>
+          Redução progressiva do uso do Web Cardápio e consolidação no Saipos.
+        </div>
+      </div>
+      <div class="result-item">
+        <span class="result-item__icon">👥</span>
+        <div class="result-item__text">
+          <strong>Equipe treinada e autônoma</strong>
+          Time capacitado para operar dentro do sistema sem dependência de terceiros.
+        </div>
+      </div>
+      <div class="result-item">
+        <span class="result-item__icon">🚀</span>
+        <div class="result-item__text">
+          <strong>Base estruturada para crescimento</strong>
+          Caminho preparado para escalar a operação com tecnologia e gestão sólidas.
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- Conclusão -->
+    <div class="section-eyebrow">13 — Conclusão</div>
+    <h2 class="section-title">Conclusão <span>Executiva</span></h2>
+
+    <div class="conclusion-box">
+      <p>
+        O projeto de <strong>Imigração e Implantação Saipos</strong> representa um passo estratégico fundamental para a consolidação da operação do Pastel da Camila. A fragmentação atual entre plataformas gera custos operacionais invisíveis — em tempo, retrabalho e perda de visibilidade sobre o negócio — que este projeto está desenhado para eliminar.
+      </p>
+      <p>
+        A abordagem em fases garante que nenhum canal de venda seja desativado de forma precipitada e que a equipe acompanhe as mudanças de forma gradual e segura. A coexistência dos sistemas na fase inicial é uma escolha estratégica deliberada, não uma limitação técnica.
+      </p>
+      <p>
+        Ao final do projeto, a operação estará estruturada sobre uma base tecnológica sólida, com um sistema central capaz de crescer junto com o negócio — e com o caminho já traçado para as próximas etapas de evolução, incluindo a migração definitiva dos clientes do Web Cardápio e a consolidação plena no Saipos.
+      </p>
+      <div class="conclusion-highlight">
+        <p>
+          <strong>Este documento foi preparado para Milena e Camila</strong> como referência formal do escopo, das responsabilidades e das condições acordadas para o projeto. A execução só se inicia após alinhamento e validação das partes envolvidas.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span class="page-footer__text">Imigração e Implantação Saipos · Pastel da Camila · Abril 2026 · Confidencial</span>
+    <div class="page-footer__brand">
+      <div class="page-footer__brand-dot"></div>
+      <span class="page-footer__brand-text">Documento Executivo</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
